@@ -3,7 +3,8 @@
 Step 14: Group-level EMG-PAC sensitivity check.
 
 Correlates delta-EMG (B5-B1 EMG PC1 variance) with delta-PAC (B5-B1 PAC z)
-across participants. If r is weak, PAC fatigue effect is robust to EMG.
+across participants. This is a diagnostic check for whether PAC change is
+associated with EMG change.
 
 Also correlates within-block EMG variance with PAC z-score.
 """
@@ -11,6 +12,9 @@ import sys
 import argparse
 import os
 from pathlib import Path
+
+os.environ["MNE_DONTWRITE_HOME"] = "true"
+os.environ.setdefault("_MNE_FAKE_HOME_DIR", os.path.dirname(os.path.dirname(__file__)))
 
 pipeline_dir = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(pipeline_dir))
@@ -144,14 +148,14 @@ def main():
     # --- Interpretation ---
     print(f"\n--- Interpretation ---")
     if abs(r_delta) < 0.3:
-        print("  WEAK correlation: PAC fatigue effect is NOT driven by EMG changes.")
-        print("  The delta-PAC finding is robust to EMG contamination.")
+        print("  WEAK correlation: delta-PAC is not strongly associated with delta-EMG.")
+        print("  Treat this as diagnostic support, not definitive EMG separation evidence.")
     elif abs(r_delta) < 0.6:
-        print("  MODERATE correlation: EMG may partly confound the PAC finding.")
-        print("  Variant C (corrected PAC) is recommended.")
+        print("  MODERATE correlation: EMG may partly track the PAC finding.")
+        print("  Review the EMG-corrected PAC sensitivity output.")
     else:
-        print("  STRONG correlation: EMG is a plausible confound for PAC.")
-        print("  Variant C (corrected PAC) is essential.")
+        print("  STRONG correlation: EMG is a plausible contributor to PAC change.")
+        print("  Review the EMG-corrected PAC sensitivity output before interpretation.")
 
     # --- Figure ---
     fig, axes = plt.subplots(1, 3, figsize=(18, 6))
