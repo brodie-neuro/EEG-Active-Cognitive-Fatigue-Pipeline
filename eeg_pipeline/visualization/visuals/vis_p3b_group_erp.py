@@ -75,7 +75,7 @@ def main():
         epoch_type="p3b_erp", require_all_blocks=True,
     )
     subjects = [s for s in subjects if s not in EXCLUDE]
-    print(f"Subjects after exclusions: {subjects}")
+    print(f"Subjects (excluded {', '.join(EXCLUDE) or 'none'}): {subjects}")
 
     all_erps = {1: [], 5: []}
 
