@@ -374,7 +374,7 @@ def main():
     parser.add_argument('--no-plots', action='store_true',
                         help='Skip diagnostic figures')
     parser.add_argument('--subject', type=str, default=None,
-                        help='Optional subject filter, e.g. sub-p001 or sub-p001,sub-p002')
+                        help='Optional subject filter, e.g. sub-example-01 or sub-example-01,sub-example-02')
     args, _ = parser.parse_known_args()
     if args.subject:
         os.environ["EEG_SUBJECT_FILTER"] = args.subject.strip()

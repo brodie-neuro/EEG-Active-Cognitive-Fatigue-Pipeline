@@ -171,7 +171,7 @@ def main():
         "--subject",
         type=str,
         default="",
-        help="Optional subject filter, e.g. sub-p001 or sub-p001,sub-p002.",
+        help="Optional subject filter, e.g. sub-example-01 or sub-example-01,sub-example-02.",
     )
     args = parser.parse_args()
     if args.subject.strip():

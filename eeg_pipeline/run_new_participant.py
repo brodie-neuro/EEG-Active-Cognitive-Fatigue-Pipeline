@@ -5,7 +5,7 @@ This is the standard entry point for adding a new local participant without
 writing a bespoke CNT cutter.
 
 Example:
-    python eeg_pipeline/run_new_participant.py --input "Raw Data/p014.cnt" --subject sub-p014 --known-bad-emg TP7
+    python eeg_pipeline/run_new_participant.py --input "raw/example.cnt" --subject sub-example-14 --known-bad-emg TP7
 """
 from __future__ import annotations
 
@@ -132,7 +132,7 @@ def main() -> None:
         description="Import a CNT participant and optionally run the full EEG pipeline."
     )
     parser.add_argument("--input", required=True, help="Path to raw .cnt file.")
-    parser.add_argument("--subject", default="", help="Subject id, e.g. sub-p014.")
+    parser.add_argument("--subject", default="", help="Subject id, e.g. sub-example-14.")
     parser.add_argument("--known-bad-eeg", default="", help="Comma/space separated EEG bad channels.")
     parser.add_argument("--known-bad-emg", default="", help="Comma/space separated EMG bad channels.")
     parser.add_argument("--notes", default="", help="Optional participant config note.")

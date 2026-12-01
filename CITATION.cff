@@ -9,8 +9,7 @@ abstract: >-
   alpha-gamma phase-amplitude coupling, and P3b
   event-related potentials, with explicit EMG contamination control
   for PAC analyses involving gamma amplitude.
-  Designed for deterministic, reproducible execution across compute
-  environments.
+  Designed for auditable execution with controlled numerical settings.
 authors:
   - family-names: "Mangan"
     given-names: "Brodie E."
@@ -18,8 +17,8 @@ authors:
     orcid: "https://orcid.org/0000-0000-0000-0000"
 repository-code: "https://github.com/brodie-neuro/EEG-Active-Cognitive-Fatigue-Pipeline"
 license: MIT
-version: "1.0.0"
-date-released: "2026-04-07"
+version: "1.1.0"
+date-released: "2026-12-01"
 keywords:
   - EEG
   - cognitive fatigue

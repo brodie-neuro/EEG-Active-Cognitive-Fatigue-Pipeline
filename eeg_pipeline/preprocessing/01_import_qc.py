@@ -65,7 +65,7 @@ def main():
         "--subject",
         type=str,
         default="",
-        help="Optional subject filter (e.g. sub-dario or sub-a,sub-b).",
+        help="Optional subject filter (e.g. sub-example-a or sub-a,sub-b).",
     )
     args = parser.parse_args()
     subject_filter = parse_subject_filter(args.subject)

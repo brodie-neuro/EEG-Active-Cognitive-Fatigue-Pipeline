@@ -324,7 +324,7 @@ def _parse_blocks(blocks_arg: str | None, cfg: dict) -> list[int]:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Import CNT participant and split into task blocks/rest.")
     parser.add_argument("--input", required=True, help="Path to raw .cnt file.")
-    parser.add_argument("--subject", default="", help="Subject id (e.g. sub-dario).")
+    parser.add_argument("--subject", default="", help="Subject id (e.g. sub-example-a).")
     parser.add_argument("--config", default="", help="Optional participant config JSON path.")
     parser.add_argument("--blocks", default="", help="Comma list of task blocks to keep (default from config).")
     parser.add_argument("--gap-threshold", type=float, default=None, help="Gap threshold in seconds (default config).")

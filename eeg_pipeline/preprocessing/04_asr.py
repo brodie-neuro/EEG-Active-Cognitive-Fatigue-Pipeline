@@ -62,7 +62,7 @@ _BLOCK_RE = re.compile(r'block(\d+)', re.IGNORECASE)
 
 
 def _parse_block_num(filename_stem: str) -> int:
-    """Extract block number from filename like 'sub-p003_block1_notch-raw'.
+    """Extract block number from filename like 'sub-example-03_block1_notch-raw'.
 
     Handles multi-digit subject IDs and multi-digit block numbers correctly.
     Falls back to 1 with a warning if parsing fails.
@@ -284,7 +284,7 @@ def main():
         "--subject",
         type=str,
         default="",
-        help="Optional subject filter (e.g. sub-dario or sub-a,sub-b).",
+        help="Optional subject filter (e.g. sub-example-a or sub-a,sub-b).",
     )
     # ─── (F) Reproducibility test mode ───
     parser.add_argument(

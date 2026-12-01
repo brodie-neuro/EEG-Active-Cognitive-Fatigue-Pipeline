@@ -2,9 +2,9 @@
 Run EEG pipeline steps from CLI with optional subject filtering.
 
 Examples:
-  python run_pipeline.py --subject sub-dario
-  python run_pipeline.py --mode preprocess --subject sub-pilot1,sub-dario
-  python run_pipeline.py --adapter config/adapters/pilot1_cnt.json --subject sub-pilot1
+  python run_pipeline.py --subject sub-example-a
+  python run_pipeline.py --mode preprocess --subject sub-example-b,sub-example-a
+  python run_pipeline.py --adapter config/adapters/pilot1_cnt.json --subject sub-example-b
 """
 from __future__ import annotations
 

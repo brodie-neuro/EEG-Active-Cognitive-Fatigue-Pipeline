@@ -4,6 +4,7 @@ Uses 0.1 Hz HP epochs (as stored), 12 Hz LP display filter.
 Fractional area latency (50%) for peak markers (Luck, 2014).
 Reports mean amplitude and 50% area latency only.
 """
+import argparse
 import sys
 from pathlib import Path
 import numpy as np
@@ -27,7 +28,6 @@ CHANNELS = ["Pz", "P1", "P2", "POz"]
 P3B_WINDOW = (0.300, 0.500)
 CROP = (-0.100, 0.650)
 LP_FREQ = 12.0
-EXCLUDE = []
 
 COLOR_B1 = "#2166AC"
 COLOR_B5 = "#B2182B"
@@ -68,14 +68,18 @@ def _frac_area_latency(erp, times, t_mask, fraction=0.5):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Plot the group P3b waveform.")
+    parser.add_argument("--exclude", nargs="*", default=[], metavar="SUBJECT",
+                        help="Exclude these subjects from the group plot.")
+    exclusions = parser.parse_args().exclude
     cfg = load_config()
     blocks = cfg.get("blocks", [1, 5])
     subjects = discover_subjects(
         epochs_dir=EPOCHS_DIR, blocks=blocks,
         epoch_type="p3b_erp", require_all_blocks=True,
     )
-    subjects = [s for s in subjects if s not in EXCLUDE]
-    print(f"Subjects (excluded {', '.join(EXCLUDE) or 'none'}): {subjects}")
+    subjects = [s for s in subjects if s not in exclusions]
+    print(f"Subjects (excluded {', '.join(exclusions) or 'none'}): {subjects}")
 
     all_erps = {1: [], 5: []}
 
@@ -179,8 +183,8 @@ def main():
     ax.set_ylim(-2, None)
     ax.set_xlim(CROP[0]*1000, CROP[1]*1000)
 
-    if EXCLUDE:
-        excl_str = ", ".join(s.replace("sub-", "") for s in EXCLUDE)
+    if exclusions:
+        excl_str = ", ".join(s.replace("sub-", "") for s in exclusions)
         fig.text(0.99, 0.01, f"Excluded: {excl_str}", fontsize=6.5,
                  ha="right", color=COLOR_SUBTEXT, fontstyle="italic")
 

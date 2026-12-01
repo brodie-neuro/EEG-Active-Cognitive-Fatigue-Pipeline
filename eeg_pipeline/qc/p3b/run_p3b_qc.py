@@ -71,7 +71,7 @@ def _merge_existing(new_df: pd.DataFrame, path: Path) -> pd.DataFrame:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="P3b QC")
-    parser.add_argument("--subject", default="", help="Optional subject filter, e.g. sub-example-01 or sub-example-01,sub-example-02")
+    parser.add_argument("--subject", default="", help="Optional subject filter, e.g. sub-example-03 or sub-example-03,sub-example-05")
     parser.add_argument("--no-plots", action="store_true", help="Skip figure generation.")
     args, _ = parser.parse_known_args()
     if args.subject.strip():

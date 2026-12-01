@@ -97,7 +97,7 @@ def _merge_existing(new_df: pd.DataFrame, path: Path, subject_col: str = "subjec
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="PAC phase-band spectral QC")
-    parser.add_argument("--subject", default="", help="Optional subject filter, e.g. sub-example-01 or sub-example-01,sub-example-02")
+    parser.add_argument("--subject", default="", help="Optional subject filter, e.g. sub-example-03 or sub-example-03,sub-example-05")
     parser.add_argument("--bands", default="", help="Comma-separated bands to run. Default: configured theta,alpha.")
     parser.add_argument("--no-plots", action="store_true", help="Skip figure generation.")
     args, _ = parser.parse_known_args()

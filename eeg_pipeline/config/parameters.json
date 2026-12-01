@@ -131,7 +131,7 @@
         "n_bins": 12,
         "random_seed": 42,
         "analysis_excluded_subjects": [],
-        "_doc_analysis_excluded_subjects": "Study-specific QC-based H2 alpha-gamma PAC exclusions for the current dataset. For a new dataset, clear or replace these subject IDs after reviewing that dataset's QC outputs. Raw feature extraction can still compute all participants, but H2 inference and alpha-gamma EMG sensitivity outputs should drop listed subjects."
+        "_doc_analysis_excluded_subjects": "Dataset-local, QC-based H2 alpha-gamma PAC exclusions. Provide subject identifiers only after reviewing that dataset's QC outputs. Raw feature extraction can still compute all participants, but H2 inference and alpha-gamma EMG sensitivity outputs should drop listed subjects."
     },
     "pac_phase_qc": {
         "enabled": true,

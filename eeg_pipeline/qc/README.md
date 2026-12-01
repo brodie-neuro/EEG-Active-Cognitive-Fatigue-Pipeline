@@ -18,7 +18,7 @@ python eeg_pipeline/run_pipeline.py --mode qc
 Run QC for one participant:
 
 ```powershell
-python eeg_pipeline/run_pipeline.py --mode qc --subject sub-p003
+python eeg_pipeline/run_pipeline.py --mode qc --subject sub-example-03
 ```
 
 The full pipeline also runs QC after the main analysis steps:
@@ -74,7 +74,7 @@ Key tables:
 Participant figures are numbered:
 
 ```text
-01_sub-p003_pac_phase_qc.png
+01_sub-example-03_pac_phase_qc.png
 ```
 
 ## P3b QC
@@ -111,7 +111,7 @@ Key tables:
 Participant figures are numbered:
 
 ```text
-01_sub-p003_p3b_qc.png
+01_sub-example-03_p3b_qc.png
 ```
 
 ## Combined Index

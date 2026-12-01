@@ -225,7 +225,7 @@ def main():
         "--subject",
         type=str,
         default="",
-        help="Optional subject filter (e.g. sub-dario or sub-a,sub-b).",
+        help="Optional subject filter (e.g. sub-example-a or sub-a,sub-b).",
     )
     parser.add_argument(
         "--repeat",

@@ -210,7 +210,7 @@ def main():
     parser.add_argument(
         "--subject",
         default=os.environ.get("EEG_SUBJECT_FILTER", ""),
-        help="Optional subject filter, e.g. sub-p001 or sub-p001,sub-p002.",
+        help="Optional subject filter, e.g. sub-example-01 or sub-example-01,sub-example-02.",
     )
     args = parser.parse_args()
     if args.subject.strip():

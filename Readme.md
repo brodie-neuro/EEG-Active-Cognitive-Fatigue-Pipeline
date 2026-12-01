@@ -57,7 +57,7 @@ High-frequency EEG measures are especially vulnerable. Gamma-band activity overl
 
 This pipeline addresses these problems in three ways:
 
-1. **Deterministic execution.** Fixed random seeds, single-threaded BLAS/LAPACK, locked dependency versions, and per-step QC logging ensure that results are reproducible on the same hardware and across architectures. The default pre-processing path (average reference and FIR notch filter) was chosen specifically because it avoids eigen decomposition-dependent steps that we found to be the primary source of cross-host numerical divergence, ramifying through to final outputs.
+1. **Deterministic execution.** Fixed random seeds, single-threaded BLAS/LAPACK, locked dependency versions, and per-step QC logging support exact repeats when inputs, configuration and the numerical environment are held fixed. The default pre-processing path (average reference and FIR notch filter) was chosen specifically because it avoids eigen decomposition-dependent steps that we found to be the primary source of cross-host numerical divergence, ramifying through to final outputs.
 
 2. **Explicit EMG control.** Rather than assuming gamma-band activity is neural, the pipeline includes dedicated EMG channels, PCA-based muscle covariates, and regression-based sensitivity checks. Importantly, we do not look at gamma specifically itself; all the gamma is implicitly included in how the amplitude corresponds with the phase of theta. The EMG controls evaluate a corrected PAC and a delta regression against the PC1. EMG outputs serve as diagnostic controls and do not automatically exclude confirmatory PAC blocks.
 
@@ -110,13 +110,9 @@ Method hierarchy:
 - EMG-aware: gamma analyses are built around explicit muscle-contamination control rather than assuming high-frequency activity is automatically neural.
 - Explicit method surface: the repo-level parameter rationale is documented in [PARAMETERS.md](PARAMETERS.md).
 
-### Cross-Host Reproducibility
+### Reproducibility
 
-During pipeline validation, we tested reproducibility across multiple GCP VM instances (AMD EPYC and Intel architectures). The pre-processing path (average reference and FIR notch filter) avoids eigen decomposition-dependent steps, which we found to be the primary source of cross-host numerical divergence in EEG pipelines.
-
-**Internal validation results:**
-- Same host, repeated runs -> byte-identical results
-- Cross-architecture (AMD vs Intel) -> consistent effect directions and near-identical outputs for matched inputs
+See [the reproducibility guide](docs/reproducibility.md) for the inputs, configuration and runtime details to record, and how to compare outputs across runs.
 
 ## Repository Layout
 
@@ -272,7 +268,7 @@ python eeg_pipeline/run_pipeline.py --mode full
 Run a single participant through the same path:
 
 ```bash
-python eeg_pipeline/run_pipeline.py --mode full --subject sub-p001
+python eeg_pipeline/run_pipeline.py --mode full --subject sub-example-01
 ```
 
 Run the EMG sensitivity workflow after the core PAC outputs exist:

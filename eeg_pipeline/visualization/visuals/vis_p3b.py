@@ -5,8 +5,8 @@ Single-panel ERP waveform: Block 1 vs Block 5 with P3b window and SEM.
 
 Usage:
     python vis_p3b.py                    # All subjects
-    python vis_p3b.py --subject sub-p006 # Single subject
-    python vis_p3b.py --subject sub-p006 sub-p003  # Multiple
+    python vis_p3b.py --subject sub-example-06 # Single subject
+    python vis_p3b.py --subject sub-example-06 sub-example-03  # Multiple
     python vis_p3b.py --group            # Group-level summary
 
 Reads clean P3b epochs from:
@@ -337,11 +337,11 @@ def main():
         description="P3b ERP visualization.",
     )
     parser.add_argument("--subject", type=str, nargs="+", default=None,
-                        help="One or more subjects (e.g. sub-p006 sub-p003)")
+                        help="One or more subjects (e.g. sub-example-06 sub-example-03)")
     parser.add_argument("--group", action="store_true",
                         help="Generate group-level summary only")
     parser.add_argument("--exclude", nargs="*", default=[],
-                        help="Exclude from group plot")
+                        help="Exclude these subjects from the group plot")
     args = parser.parse_args()
 
     if args.group:
