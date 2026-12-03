@@ -28,6 +28,11 @@ jobs:
       - name: Verify runner imports
         run: python eeg_pipeline/run_pipeline.py --help
 
+      - name: Verify ERP ocular ICA sensitivity
+        run: |
+          python eeg_pipeline/run_erp_ica_sensitivity.py --help
+          python -m unittest discover -s tests -v
+
       - name: Verify step CLIs
         run: |
           python eeg_pipeline/preprocessing/01_import_qc.py --help

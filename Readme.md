@@ -47,7 +47,7 @@ motivated alpha-gamma PAC analysis.
 
 The main active pre-processing path is a single shared `1-100 Hz` continuous stream. In practice, that means a shared `1 Hz` high-pass oscillatory path: ASR and ICA both run directly on the same incoming stream rather than creating internal fit-only copies.
 
-A separate `0.1-100 Hz` ERP branch also exists, but only for conservative P3b estimation. That branch does not feed ASR, ICA, PAC, alpha-gamma PAC, or the main oscillatory outputs.
+A separate `0.1-100 Hz` ERP branch provides conservative P3b estimates. The default ERP path bypasses ASR and ICA. An [optional ocular ICA sensitivity](docs/erp_ica_sensitivity.md) uses the saved ERP-notch inputs in a separate run.
 
 ## Why This Repo Exists
 
