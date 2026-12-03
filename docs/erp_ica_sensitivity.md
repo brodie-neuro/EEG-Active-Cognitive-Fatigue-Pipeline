@@ -25,3 +25,9 @@ For the two-block comparison, supply the baseline P3b feature CSV for the origin
     Rscript eeg_pipeline/hypothesis_testing/R/H3_erp_ica_sensitivity.R baseline_p3b.csv PATH_TO_SENSITIVITY_RUN
 
 The comparison uses participants with both block estimates in that baseline table and both trial-count QC passes after ICA. It fits the same block fixed effect and participant random-intercept structure to each version using REML. The default contrast is Block 5 minus Block 1. Two optional arguments select the earlier and later block. The script uses lmerTest when available and R's recommended nlme package otherwise. It records the engine, confidence intervals, directional and two-sided p-values, and the matched roster. The sensitivity p-values are reported individually.
+
+To report a reviewed ICA cohort, pass a CSV with one subject column and one row per included ICA participant:
+
+    Rscript eeg_pipeline/hypothesis_testing/R/H3_erp_ica_sensitivity.R baseline_p3b.csv PATH_TO_SENSITIVITY_RUN --ica-roster REVIEWED_ICA_ROSTER_CSV
+
+This mode fits the complete pairs in the supplied baseline cohort and the reviewed ICA cohort separately. Every participant in the reviewed roster must have two complete ICA feature rows that pass trial-count QC. The output records both participant lists.
